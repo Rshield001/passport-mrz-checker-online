@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passport and ID card MRZ parser</title>
+<meta name="description" content="Parse and validate the machine readable zone of passports and ID cards (TD1, TD2, TD3) with ICAO 9303 check digits.">
+<style>
+  :root { --accent: #4338ca; --bg: #f8f6f4; --ink: #1b1f24; --muted: #5d6670; --card: #fff; --line: #dde2e8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
+  h1 { font-size: 1.55rem; line-height: 1.25; margin: 0 0 6px; }
+  p.lead { color: var(--muted); margin: 0 0 22px; }
+  form { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  label { display: block; font-weight: 600; font-size: .9rem; margin: 14px 0 5px; }
+  label:first-child { margin-top: 0; }
+  input[type=text], input[type=number], textarea, select { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 7px; font: inherit; background: #fff; }
+  textarea { min-height: 120px; font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: .86rem; }
+  button { margin-top: 16px; background: var(--accent); color: #fff; border: 0; border-radius: 7px; padding: 10px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+  button:hover { filter: brightness(1.08); }
+  h2 { font-size: 1rem; margin: 26px 0 8px; }
+  pre { background: #0f1720; color: #e6edf3; padding: 14px; border-radius: 9px; overflow: auto; font-size: .84rem; line-height: 1.5; margin: 0; }
+  .err { color: #b42318; font-weight: 600; }
+  footer { margin-top: 28px; color: var(--muted); font-size: .85rem; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Passport and ID card MRZ parser</h1>
+  <p class="lead">Paste the two or three lines from the bottom of a passport or ID card and get the fields back, with every check digit verified.</p>
+  <form id="form" autocomplete="off">
+    <label for="mrz">MRZ lines</label>
+    <textarea id="mrz" spellcheck="false">P&lt;UTOERIKSSON&lt;&lt;ANNA&lt;MARIA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
+L898902C36UTO7408122F1204159ZE184226B&lt;&lt;&lt;&lt;&lt;10</textarea>
+    <button type="submit">Check</button>
+  </form>
+  <h2>Result</h2>
+  <pre id="out" aria-live="polite">Waiting for input.</pre>
+  <footer>Runs entirely in your browser, nothing is uploaded. Examples and defaults are made-up data. <a href="https://faceonlive.com" target="_blank" rel="noopener">FaceOnLive</a> builds face recognition, liveness and ID document SDKs.</footer>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

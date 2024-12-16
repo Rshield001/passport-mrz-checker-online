@@ -1,0 +1,12 @@
+{
+  "name": "passport-mrz-checker-online",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Parse and validate the machine readable zone of passports and ID cards (TD1, TD2, TD3) with ICAO 9303 check digits.",
+  "scripts": {
+    "test": "node --test",
+    "start": "python -m http.server 8000"
+  },
+  "license": "MIT"
+}
